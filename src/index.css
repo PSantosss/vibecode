@@ -1,13 +1,105 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #0d6d6e;
+    --primary-lighter: #e6f1f1;
+    --primary-faded: #edf3f3;
+    --primary-foreground: #ffffff;
+
+    --secondary: #e0610c;
+    --secondary-foreground: #ffffff;
+
+    --background: #ffffff;
+    --foreground: #333333;
+    --muted-foreground: #888888;
+    --helper-neutral: #4a4a4a;
+    --text-placeholder: #737373;
+
+    --card: #ffffff;
+    --popover: #ffffff;
+    --border: #cfe1e1;
+    --input: #cfe1e1;
+    --section-background-neutral: #fafafa;
+    --section-background-brand: #f5fafa;
+
+    --link-primary: #055250;
+    --link-hover: #6ea9a9;
+    --destructive: #d84544;
+    --red-light: #f9e7e7;
+    --green: #16a57d;
+    --orange: #ee7423;
+    --blue: #0e75b9;
+    --yellow: #f3b61b;
+
+    --radius: 0.5rem;
+  }
+
+  body {
+    @apply bg-mg-background text-mg-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-mg-primary font-bold;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .mg-btn {
+    @apply inline-flex h-12 items-center justify-center rounded-mg px-5 text-sm font-bold transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mg-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .mg-btn-primary {
+    @apply bg-mg-primary text-mg-primary-foreground hover:opacity-70;
+  }
+
+  .mg-btn-secondary {
+    @apply bg-mg-secondary text-mg-secondary-foreground hover:opacity-70;
+  }
+
+  .mg-btn-outline {
+    @apply border border-mg-border bg-mg-background text-mg-foreground hover:bg-mg-primary-faded;
+  }
+
+  .mg-btn-destructive {
+    @apply bg-mg-destructive text-mg-primary-foreground hover:opacity-70;
+  }
+
+  .mg-btn-ghost {
+    @apply bg-transparent text-mg-primary hover:bg-mg-primary-faded;
+  }
+
+  .mg-input {
+    @apply h-12 w-full rounded-mg border border-mg-input bg-transparent px-4 text-mg-foreground outline-none placeholder:text-mg-text-placeholder focus-visible:ring-2 focus-visible:ring-mg-primary;
+  }
+
+  .mg-input-invalid {
+    @apply border-mg-destructive focus-visible:ring-mg-destructive;
+  }
+
+  .mg-checkbox {
+    @apply h-6 w-6 rounded-md border border-mg-input text-mg-primary focus-visible:ring-2 focus-visible:ring-mg-primary;
+  }
+
+  .mg-alert {
+    @apply rounded-mg border-l-4 bg-mg-primary-faded border-mg-primary px-4 py-3 text-mg-helper-neutral whitespace-pre-line;
+  }
+
+  .mg-alert-warning {
+    @apply rounded-mg border-l-4 bg-yellow-50 border-mg-yellow px-4 py-3 text-mg-helper-neutral whitespace-pre-line;
+  }
+
+  .mg-alert-error {
+    @apply rounded-mg border-l-4 bg-mg-red-light border-mg-destructive px-4 py-3 text-mg-destructive whitespace-pre-line;
+  }
+
+  .mg-link {
+    @apply text-mg-link-primary underline underline-offset-4 hover:text-mg-link-hover;
+  }
 }
